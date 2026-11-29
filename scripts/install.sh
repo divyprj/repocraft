@@ -197,16 +197,12 @@ install_to_path() {
     cp "${REPO_ROOT}/LICENSE" "${target}/"
     cp "${REPO_ROOT}/COPYRIGHT" "${target}/"
 
-    # Copy docs, templates, and examples if they exist
-    if [[ -d "${REPO_ROOT}/docs" ]]; then
-        cp -r "${REPO_ROOT}/docs" "${target}/"
-    fi
-    if [[ -d "${REPO_ROOT}/templates" ]]; then
-        cp -r "${REPO_ROOT}/templates" "${target}/"
-    fi
-    if [[ -d "${REPO_ROOT}/examples" ]]; then
-        cp -r "${REPO_ROOT}/examples" "${target}/"
-    fi
+    # Copy docs, templates, examples, and scripts if they exist
+    for dir in docs templates examples scripts; do
+        if [[ -d "${REPO_ROOT}/${dir}" ]]; then
+            cp -r "${REPO_ROOT}/${dir}" "${target}/"
+        fi
+    done
 
     print_success "Installed RepoCraft for $agent at: $target"
 }
@@ -243,7 +239,7 @@ else
     TARGET_AGENTS=("$AGENT")
 fi
 
-print_info "RepoCraft Installer v1.0.0"
+print_info "RepoCraft Installer v1.1.0"
 print_info "Operation: $(if [[ "$UNINSTALL" == true ]]; then echo "UNINSTALL"; else echo "INSTALL"; fi)"
 print_info "Scope: $SCOPE"
 

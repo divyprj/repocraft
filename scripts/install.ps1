@@ -114,7 +114,7 @@ function Install-Skill {
     Copy-Item -Path (Join-Path $RepoRoot "LICENSE") -Destination $Destination -Force
     Copy-Item -Path (Join-Path $RepoRoot "COPYRIGHT") -Destination $Destination -Force
 
-    $Subdirs = @("docs", "templates", "examples")
+    $Subdirs = @("docs", "templates", "examples", "scripts")
     foreach ($dir in $Subdirs) {
         $SourceDir = Join-Path $RepoRoot $dir
         if (Test-Path -Path $SourceDir) {
@@ -161,7 +161,7 @@ else {
     $TargetAgents = @($Agent)
 }
 
-Write-InfoMessage "RepoCraft Installer v1.0.0 (PowerShell)"
+Write-InfoMessage "RepoCraft Installer v1.1.0 (PowerShell)"
 Write-InfoMessage "Operation: $(if ($Uninstall) { 'UNINSTALL' } else { 'INSTALL' })"
 Write-InfoMessage "Scope: $Scope"
 

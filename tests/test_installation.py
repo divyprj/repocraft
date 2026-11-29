@@ -31,6 +31,7 @@ def test_install_script_custom_target():
         assert (target / "SKILL.md").is_file()
         assert (target / "README.md").is_file()
         assert (target / "docs" / "compatibility.md").is_file()
+        assert (target / "scripts" / "validate.py").is_file()
 
         # Test uninstall
         un_result = subprocess.run(
