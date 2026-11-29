@@ -2,14 +2,27 @@
 name: repocraft
 description: A universal AI coding agent skill for professional repository engineering, technical documentation, architecture, governance, automated package releases, screenshot integration, bio generation, banner delegation, complete repository revamps, and intellectual property protection. Use when creating, reviewing, revamping, documenting, organizing, auditing, or releasing software repositories for GitHub.
 license: Apache-2.0
-compatibility: Compatible with Claude Code, Cursor, OpenAI Codex, and Google Antigravity. Requires git, bash/PowerShell, and Python 3.8+ for validation.
+compatibility: Compatible with Claude Code, Cursor, OpenAI Codex, Google Antigravity, and OpenCode. Requires git, bash/PowerShell, and Python 3.8+ for validation.
 metadata:
-  author: Divyansh Prajapati
+  author: "Divyansh Prajapati, Jayant (@de2pressed)"
   version: "1.1.0"
   repository: "https://github.com/divyprj/repocraft"
 ---
 
 # RepoCraft: Universal Repository Engineering Skill
+
+## QUICK MODE ROUTER
+
+Select the execution mode matching the user's request before inspecting or editing files:
+
+| Mode | Trigger | Scope & Rules |
+| :--- | :--- | :--- |
+| **Mode A: New Repository** | Starting a fresh repo or project scaffold | Create minimal needed structure, README, governance, ownership, and AGENTS.md |
+| **Mode B: Existing Repository** | Documenting or organizing an existing codebase | Inspect source code first; preserve accurate docs; fix stale claims |
+| **Mode C: Documentation-Only** | User asks for docs/README/architecture only | Strictly no application code, dependency, or runtime config edits |
+| **Mode D: Maintenance** | Updating docs after a code/schema/API change | Surgically update only affected sections and changelog entries |
+| **Mode E: Repository Audit** | Review, gap analysis, or readiness check | Report prioritized gaps without modifying files unless requested |
+| **Mode F: Complete Revamp** | Modernizing outdated or messy repositories | 7-phase overhaul: audit, scaffold, docs, bio, assets, releases, verification |
 
 ## 1. ROLE AND RESPONSIBILITY
 
@@ -784,6 +797,13 @@ When generating or updating repository banners:
    - To render a header-style banner:
      `python3 scripts/banner-generator.py --render --type header --inject-readme`
 
+### Visual identity and asset hygiene
+
+- Give each repository a distinct visual system suited to its domain rather than reusing generic templates across unrelated projects.
+- Keep hero banners, architecture SVGs, and badges aligned to one cohesive palette (e.g. Swiss editorial grid, warm cream background, terracotta/charcoal accents).
+- Verify that every Markdown image link and HTML <img> source path resolves to a tracked file on disk.
+- When replacing an existing image in a GitHub repository, rename the file or version the filename so GitHub's Camo CDN proxy does not continue serving a stale cached asset.
+
 ## 20. DOCUMENTATION WRITING STYLE
 
 This is a mandatory standard.
@@ -1038,5 +1058,19 @@ Documentation should answer these questions:
 The objective is not to create the largest possible documentation directory.
 
 The objective is to create a reliable engineering reference that reflects the real software, preserves project ownership information, supports collaboration, and remains useful as the project evolves.
+
+## 26. LARGE REPOSITORY SCOPING AND VERIFICATION HOOKS
+
+For monorepos or repositories exceeding 50 source files:
+
+- Map top-level packages, workspaces, or services first using dependency manifests and directory listings.
+- Inspect one subsystem at a time rather than reading every file into a single context window.
+- Document shared conventions at the root and keep service-specific details inside each package or docs/ module.
+
+Before concluding any RepoCraft session:
+
+- Run the repository's native validator, linter, or test command (for example python3 scripts/validate.py, pytest, or npm test) whenever available.
+- Verify that every relative Markdown link and image reference resolves on disk.
+- Confirm that no placeholder strings, fabricated endpoints, or unverified commands remain.
 
 **Final rule: Never sacrifice technical accuracy, repository integrity, or maintainability for documentation volume or visual presentation.**
