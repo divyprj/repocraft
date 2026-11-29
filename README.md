@@ -1,3 +1,5 @@
+![Repocraft Banner](docs/assets/banner.png)
+
 # RepoCraft
 
 **Universal Repository Engineering Skill**
