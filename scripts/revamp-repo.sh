@@ -213,11 +213,27 @@ if [ -f "$SKILL_ROOT/scripts/bio-generator.py" ]; then
 fi
 
 # ---------------------------------------------------------
-# Phase 5: Screenshot & Visual Asset Ingestion
+# Phase 5: Banner, Screenshot & Visual Asset Ingestion
 # ---------------------------------------------------------
 echo ""
-echo "[Phase 5/7] Screenshot & Visual Asset Ingestion"
-echo "------------------------------------------------"
+echo "[Phase 5/7] Banner, Screenshot & Visual Asset Ingestion"
+echo "--------------------------------------------------------"
+
+if [ -f "$SKILL_ROOT/scripts/banner-generator.py" ]; then
+  if [ ! -f "docs/assets/banner.png" ] && [ ! -f "docs/assets/social-preview.png" ]; then
+    echo "  No repository banner detected in docs/assets/."
+    if [ "$AUTO_MODE" = true ]; then
+      echo "  Generating repository banner via banner-generator..."
+      python3 "$SKILL_ROOT/scripts/banner-generator.py" --repo-path "$TARGET_REPO" --render --inject-readme || true
+    else
+      echo "  To generate a banner via your host AI agent or local rendering, run:"
+      echo "    python3 scripts/banner-generator.py --brief"
+      echo "    python3 scripts/banner-generator.py --render --inject-readme"
+    fi
+  else
+    echo "  [FOUND] Repository banner present in docs/assets/"
+  fi
+fi
 
 SCREENSHOT_COUNT=$(find docs/assets/screenshots -maxdepth 1 -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.webp" \) 2>/dev/null | wc -l)
 echo "  Screenshots found in docs/assets/screenshots/: $SCREENSHOT_COUNT"

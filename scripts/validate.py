@@ -213,6 +213,7 @@ class Validator:
             "scripts/validate.py",
             "scripts/sync-github.sh",
             "scripts/bio-generator.py",
+            "scripts/banner-generator.py",
             "scripts/screenshot-adder.py",
             "scripts/release-updater.py",
             "scripts/revamp-repo.sh",

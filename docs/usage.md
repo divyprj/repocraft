@@ -145,7 +145,21 @@ python3 scripts/screenshot-adder.py path/to/raw_screenshot.png --caption "Dashbo
 python3 scripts/screenshot-adder.py path/to/raw_screenshot.png --caption "Dashboard Analytics" --inject-readme
 ```
 
-### 3. Automated Package and Release Updater (`scripts/release-updater.py`)
+### 3. Automated Banner and Social Preview Delegation (`scripts/banner-generator.py`)
+Prepares structured design briefs for whichever host AI coding agent is currently active (Claude Code, Cursor, OpenAI Codex, Antigravity, etc.) or programmatically renders crisp, high-resolution repository banners (1280x640 social preview or 1280x360 header) with dark theme, custom typography, and ecosystem badges:
+
+```bash
+# Output host AI agent delegation brief:
+python3 scripts/banner-generator.py --brief
+
+# Render a social preview banner and embed it into README.md:
+python3 scripts/banner-generator.py --render --inject-readme
+
+# Render a slim header banner:
+python3 scripts/banner-generator.py --render --type header --inject-readme
+```
+
+### 4. Automated Package and Release Updater (`scripts/release-updater.py`)
 Detects package manifests (`package.json`, `pyproject.toml`, `Cargo.toml`, or git tags), analyzes commits since the last release tag, categorizes changes into Conventional Commits (Added, Fixed, Documentation, Changed, Maintenance), updates `CHANGELOG.md`, bumps manifest versions, creates git tags, and publishes GitHub releases:
 
 ```bash

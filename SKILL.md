@@ -1,6 +1,6 @@
 ---
 name: repocraft
-description: A universal AI coding agent skill for professional repository engineering, technical documentation, architecture, governance, automated package releases, screenshot integration, bio generation, complete repository revamps, and intellectual property protection. Use when creating, reviewing, revamping, documenting, organizing, auditing, or releasing software repositories for GitHub.
+description: A universal AI coding agent skill for professional repository engineering, technical documentation, architecture, governance, automated package releases, screenshot integration, bio generation, banner delegation, complete repository revamps, and intellectual property protection. Use when creating, reviewing, revamping, documenting, organizing, auditing, or releasing software repositories for GitHub.
 license: Apache-2.0
 compatibility: Compatible with Claude Code, Cursor, OpenAI Codex, and Google Antigravity. Requires git, bash/PowerShell, and Python 3.8+ for validation.
 metadata:
@@ -752,6 +752,34 @@ To ensure consistent, secure, and professional visual documentation, adhere to t
      ```
 6. Automation Tooling:
    - Use `python3 scripts/screenshot-adder.py --source <path> --name <slug> --alt "Description"` to automate ingestion, resizing, metadata stripping, and markdown embedding.
+
+### Automated repository banner and social preview delegation
+
+Professional repositories benefit from clear visual identity through GitHub Social Preview cards (1280x640, 2:1 ratio) and repository header banners.
+
+When generating or updating repository banners:
+
+1. Visual and Design Specifications:
+   - Target Dimensions:
+     - Social Preview Card: 1280x640px (2:1 aspect ratio, optimized for GitHub repository social cards and OpenGraph).
+     - Header Banner: 1280x360px (high-contrast header placed at top of README.md).
+   - Aesthetic: Modern developer tools, dark slate theme (#0b0f19 to #111827), high-contrast bold typography with project title, concise tagline, and ecosystem badges.
+   - Prohibitions: No hallucinated pseudo-text, no blurry artifacts, no generic AI clip-art.
+2. Delegation to Host AI Coding Agents:
+   - Whichever AI coding agent is currently executing RepoCraft (Anthropic Claude Code, Cursor, OpenAI Codex, Google Antigravity, or others):
+     - RepoCraft prepares a structured, agent-optimized design brief containing project name, tagline, core badges, color palette, and exact dimension specifications.
+     - If the active host agent possesses visual or image-generation capabilities (such as Antigravity's `image-generator` subagent, Codex/ChatGPT multimodal tools, or MCP image generation plugins), the agent delegates or generates the banner asset directly.
+     - If the host agent operates in a CLI or code-only environment without direct image generation tools, the agent executes `python3 scripts/banner-generator.py --render --inject-readme` to generate the banner locally without external API dependencies.
+     - The generated image is saved to `docs/assets/banner.png` (or `docs/assets/social-preview.png`).
+     - Embed the banner at the top of README.md:
+       `![Project Banner](docs/assets/banner.png)`
+3. Automation Tooling:
+   - To inspect repository metadata and generate a host agent delegation brief:
+     `python3 scripts/banner-generator.py --brief`
+   - To render a branded banner programmatically using Pillow:
+     `python3 scripts/banner-generator.py --render --inject-readme`
+   - To render a header-style banner:
+     `python3 scripts/banner-generator.py --render --type header --inject-readme`
 
 ## 20. DOCUMENTATION WRITING STYLE
 

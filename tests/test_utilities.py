@@ -12,6 +12,7 @@ def test_scripts_exist_and_executable():
         "scripts/validate.py",
         "scripts/sync-github.sh",
         "scripts/bio-generator.py",
+        "scripts/banner-generator.py",
         "scripts/screenshot-adder.py",
         "scripts/release-updater.py",
         "scripts/revamp-repo.sh",
@@ -48,3 +49,15 @@ def test_revamp_repo_dry_run():
     res = subprocess.run(cmd, capture_output=True, text=True)
     assert res.returncode == 0, f"revamp-repo.sh failed: {res.stderr}"
     assert "Audit complete." in res.stdout
+
+
+def test_banner_generator_brief_and_dry_run():
+    brief_cmd = ["python3", str(REPO_ROOT / "scripts" / "banner-generator.py"), "--repo-path", str(REPO_ROOT), "--brief"]
+    res = subprocess.run(brief_cmd, capture_output=True, text=True)
+    assert res.returncode == 0, f"banner-generator --brief failed: {res.stderr}"
+    assert "Host AI Agent Delegation Brief" in res.stdout
+
+    render_cmd = ["python3", str(REPO_ROOT / "scripts" / "banner-generator.py"), "--repo-path", str(REPO_ROOT), "--render", "--dry-run"]
+    res2 = subprocess.run(render_cmd, capture_output=True, text=True)
+    assert res2.returncode == 0, f"banner-generator --render --dry-run failed: {res2.stderr}"
+    assert "[DRY RUN]" in res2.stdout

@@ -32,6 +32,7 @@ RepoCraft solves this by transforming AI coding agents into rigorous repository 
 - **Intellectual Property and Legal Clarity**: Provides clear copyright notices, attribution manifests (AUTHORS.md, NOTICE), and responsible open-source license evaluations.
 - **AI Coding Agent Rules (`AGENTS.md`)**: Configures root governance instructions that guide future coding agents to respect codebase architecture and boundaries.
 - **Automated Bio and Metadata Generator**: Extracts factual repository descriptions (<350 characters), one-liners (<120 characters), and curated GitHub topics, synchronizing automatically via `gh repo edit`.
+- **Automated Banner and Social Preview Delegation**: Generates agent-agnostic design briefs for active AI models or programmatically renders 1280x640 GitHub Social Preview cards and header banners.
 - **Automated Screenshot Ingestion**: Sanitizes image names, strips EXIF metadata, resizes to web-ready dimensions (<=1920px), and automatically injects responsive Markdown into `README.md`.
 - **Automated Package and Release Updater**: Synchronizes version manifests, parses Conventional Commits into `CHANGELOG.md`, creates annotated git tags, and publishes GitHub releases.
 - **Complete Repository Revamp Engine (Mode F)**: Orchestrates a non-destructive 7-phase overhaul of existing codebases, modernizing structure, technical documentation, governance, and assets.
@@ -149,6 +150,7 @@ repocraft/
 |   |-- validate.py          # Standalone metadata and repository validator
 |   |-- sync-github.sh       # GitHub metadata and release synchronizer
 |   |-- bio-generator.py     # Automated bio, one-liner, and GitHub topics generator
+|   |-- banner-generator.py  # Automated banner, social preview generator and host agent brief
 |   |-- screenshot-adder.py  # Automated screenshot ingestion, EXIF sanitizer, and injector
 |   |-- release-updater.py   # Automated manifest bumper, changelog writer, and release publisher
 |   |-- revamp-repo.sh       # Complete 7-phase repository revamp orchestrator (Mode F)
