@@ -765,11 +765,14 @@ When generating or updating repository banners:
      - Header Banner: 1280x360px (high-contrast header placed at top of README.md).
    - Aesthetic: Modern developer tools, dark slate theme (#0b0f19 to #111827), high-contrast bold typography with project title, concise tagline, and ecosystem badges.
    - Prohibitions: No hallucinated pseudo-text, no blurry artifacts, no generic AI clip-art.
-2. Delegation to Host AI Coding Agents:
-   - Whichever AI coding agent is currently executing RepoCraft (Anthropic Claude Code, Cursor, OpenAI Codex, Google Antigravity, or others):
-     - RepoCraft prepares a structured, agent-optimized design brief containing project name, tagline, core badges, color palette, and exact dimension specifications.
-     - If the active host agent possesses visual or image-generation capabilities (such as Antigravity's `image-generator` subagent, Codex/ChatGPT multimodal tools, or MCP image generation plugins), the agent delegates or generates the banner asset directly.
-     - If the host agent operates in a CLI or code-only environment without direct image generation tools, the agent executes `python3 scripts/banner-generator.py --render --inject-readme` to generate the banner locally without external API dependencies.
+2. Contextual AI Model Generation and Host Agent Delegation:
+   - Deep Contextual Conceptualization:
+     - The AI agent must not rely on flat, generic text templates. It must deeply analyze the project's unique purpose, technical domain, architecture, and engineering philosophy to invent a bespoke visual metaphor (for example: modular holographic blueprints for developer tools, neural synaptic networks for AI systems, or crystalline nodal meshes for distributed infrastructure).
+   - Model Image Generation Execution:
+     - Whichever AI coding agent is currently executing RepoCraft (Anthropic Claude Code, Cursor, OpenAI Codex, Google Antigravity, or others) generates the image using its native image-generation capabilities (such as Antigravity's `image-generator` subagent, Codex/ChatGPT multimodal tools, or connected MCP visual generation plugins).
+   - Programmatic Fallback:
+     - If the host agent operates in a strictly headless or code-only environment without direct image-generation models, it executes `python3 scripts/banner-generator.py --render --inject-readme` as a clean fallback to render the banner locally.
+   - Integration:
      - The generated image is saved to `docs/assets/banner.png` (or `docs/assets/social-preview.png`).
      - Embed the banner at the top of README.md:
        `![Project Banner](docs/assets/banner.png)`
