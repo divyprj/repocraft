@@ -31,6 +31,10 @@ RepoCraft solves this by transforming AI coding agents into rigorous repository 
 - **Practical Repository Governance**: Scaffolds manageable pull request templates, issue templates, CODEOWNERS rules, and branch protection recommendations.
 - **Intellectual Property and Legal Clarity**: Provides clear copyright notices, attribution manifests (AUTHORS.md, NOTICE), and responsible open-source license evaluations.
 - **AI Coding Agent Rules (`AGENTS.md`)**: Configures root governance instructions that guide future coding agents to respect codebase architecture and boundaries.
+- **Automated Bio and Metadata Generator**: Extracts factual repository descriptions (<350 characters), one-liners (<120 characters), and curated GitHub topics, synchronizing automatically via `gh repo edit`.
+- **Automated Screenshot Ingestion**: Sanitizes image names, strips EXIF metadata, resizes to web-ready dimensions (<=1920px), and automatically injects responsive Markdown into `README.md`.
+- **Automated Package and Release Updater**: Synchronizes version manifests, parses Conventional Commits into `CHANGELOG.md`, creates annotated git tags, and publishes GitHub releases.
+- **Complete Repository Revamp Engine (Mode F)**: Orchestrates a non-destructive 7-phase overhaul of existing codebases, modernizing structure, technical documentation, governance, and assets.
 - **Universal Cross-Platform Standard**: Adheres strictly to the open Agent Skills specification (agentskills.io), operating seamlessly across Anthropic Claude Code, Cursor, OpenAI Codex, and Google Antigravity.
 
 ---
@@ -144,6 +148,10 @@ repocraft/
 |   |-- install.ps1          # PowerShell installer for Windows
 |   |-- validate.py          # Standalone metadata and repository validator
 |   |-- sync-github.sh       # GitHub metadata and release synchronizer
+|   |-- bio-generator.py     # Automated bio, one-liner, and GitHub topics generator
+|   |-- screenshot-adder.py  # Automated screenshot ingestion, EXIF sanitizer, and injector
+|   |-- release-updater.py   # Automated manifest bumper, changelog writer, and release publisher
+|   |-- revamp-repo.sh       # Complete 7-phase repository revamp orchestrator (Mode F)
 |
 |-- tests/                   # Automated pytest verification test suite
 |-- .github/                 # Workflows and issue/PR templates

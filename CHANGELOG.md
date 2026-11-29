@@ -5,6 +5,16 @@ All notable changes to RepoCraft will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-11-29
+
+### Added
+- Automated Bio and GitHub Metadata Generator (`scripts/bio-generator.py`) to extract factual repository descriptions (<350 characters), concise one-liners (<120 characters), and curated GitHub topics, synchronizing directly via `gh repo edit`.
+- Automated Screenshot Ingestion utility (`scripts/screenshot-adder.py`) that sanitizes filenames, strips EXIF metadata for privacy, resizes images to <=1920px width, places them in `docs/assets/screenshots/`, and injects responsive Markdown into `README.md`.
+- Automated Package and Release Updater (`scripts/release-updater.py`) supporting manifest detection, Conventional Commits changelog generation, semantic version bumping, git tagging, and GitHub Release publication.
+- Complete Repository Revamp Engine (`scripts/revamp-repo.sh` / Mode F) executing a 7-phase automated overhaul for legacy, undocumented, or outdated codebases.
+- Expanded `SKILL.md` to v1.1.0 with detailed specifications for automated bio generation, screenshot management, release workflows, and Mode F revamping.
+- Automated utility verification test suite in `tests/test_utilities.py`.
+
 ## [1.0.0] - 2026-11-24
 
 ### Added

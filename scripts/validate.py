@@ -212,6 +212,10 @@ class Validator:
             "scripts/install.ps1",
             "scripts/validate.py",
             "scripts/sync-github.sh",
+            "scripts/bio-generator.py",
+            "scripts/screenshot-adder.py",
+            "scripts/release-updater.py",
+            "scripts/revamp-repo.sh",
         ]
 
         for scr in required_scripts:
@@ -272,9 +276,13 @@ class Validator:
                     try:
                         with open(file_path, "r", encoding="utf-8") as f:
                             content = f.read()
-                        
+
+                        # Strip code blocks and inline code spans to avoid testing example code
+                        text_without_code = re.sub(r"```.*?```", "", content, flags=re.DOTALL)
+                        text_without_code = re.sub(r"`[^`\n]+`", "", text_without_code)
+
                         # Find markdown links
-                        for match in link_pattern.finditer(content):
+                        for match in link_pattern.finditer(text_without_code):
                             url = match.group(2).strip()
                             # Ignore external URLs, anchors, mailto
                             if url.startswith("http://") or url.startswith("https://") or url.startswith("#") or url.startswith("mailto:"):

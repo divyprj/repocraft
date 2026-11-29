@@ -1,11 +1,11 @@
 ---
 name: repocraft
-description: A universal AI coding agent skill for professional repository engineering, technical documentation, architecture, governance, and intellectual property protection. Use when creating, reviewing, documenting, organizing, auditing, or preparing software repositories for GitHub.
+description: A universal AI coding agent skill for professional repository engineering, technical documentation, architecture, governance, automated package releases, screenshot integration, bio generation, complete repository revamps, and intellectual property protection. Use when creating, reviewing, revamping, documenting, organizing, auditing, or releasing software repositories for GitHub.
 license: Apache-2.0
 compatibility: Compatible with Claude Code, Cursor, OpenAI Codex, and Google Antigravity. Requires git, bash/PowerShell, and Python 3.8+ for validation.
 metadata:
   author: Divyansh Prajapati
-  version: "1.0.0"
+  version: "1.1.0"
   repository: "https://github.com/divyprj/repocraft"
 ---
 
@@ -614,6 +614,51 @@ When preparing or updating a repository:
 4. If GitHub CLI is unavailable:
    - Provide a clean copy-paste block in the final verification report so the developer can update GitHub settings via the Web UI in seconds.
 
+### Automated bio and social preview generation
+
+Repositories require accurate, engaging, and search-optimized summary metadata across GitHub, social cards, and documentation.
+
+When generating repository bios and metadata:
+
+1. Primary Bio and Tagline (GitHub About Box):
+   - Maximum 350 characters.
+   - Must be factual, active, and highlight the core technology and user problem solved.
+   - Avoid empty buzzwords ("revolutionary", "next-gen", "seamless").
+2. Condensed One-Liner (Social and OpenGraph):
+   - Maximum 120 characters.
+   - Optimized for search snippets, Twitter/X cards, and package registries.
+3. Curated Repository Topics:
+   - 5 to 10 lowercase, hyphenated tags (e.g. `agent-skills`, `devops`, `automation`).
+   - Include the primary language, framework, domain, and agent ecosystem.
+4. CLI Automation:
+   - Run `python3 scripts/bio-generator.py --apply` to automatically inspect the codebase and update GitHub metadata via GitHub CLI.
+
+### Automated package and release updater
+
+Maintaining version alignment across package manifests, git tags, changelogs, and GitHub Releases prevents broken distributions.
+
+When releasing or updating versions:
+
+1. Manifest Detection:
+   - Identify project version manifests: `package.json` (Node), `pyproject.toml` / `setup.py` (Python), `Cargo.toml` (Rust), or `go.mod` (Go).
+2. Change Analysis:
+   - Inspect commits since the previous release tag: `git log <last-tag>..HEAD --oneline`.
+   - Categorize entries into Conventional Commit groups:
+     - Features (`feat:`) -> Added
+     - Bug Fixes (`fix:`) -> Fixed
+     - Documentation (`docs:`) -> Documentation
+     - Refactoring and Performance (`refactor:`, `perf:`) -> Changed
+     - Maintenance (`chore:`, `ci:`) -> Maintenance
+3. Automated Changelog Synchronization:
+   - Update `CHANGELOG.md` following the Keep a Changelog standard with the new version, ISO date, and categorized changes.
+4. Version Bump and Tagging:
+   - Bump manifest versions following semantic versioning (patch, minor, or major).
+   - Create an annotated Git tag: `git tag -a vX.Y.Z -m "Release vX.Y.Z: Summary"`.
+5. GitHub Release Publishing:
+   - If GitHub CLI is authenticated, execute:
+     `gh release create vX.Y.Z --title "Project vX.Y.Z" --notes-file CHANGELOG.md`
+   - Or run `python3 scripts/release-updater.py --bump [patch|minor|major] --publish`.
+
 Never add repository governance that the owner cannot realistically maintain.
 
 ## 18. SECURITY DOCUMENTATION
@@ -678,6 +723,35 @@ Do not generate fake UI screenshots.
 Do not present conceptual mockups as real application screenshots.
 
 Do not add screenshots merely for decoration.
+
+### Automated screenshot ingestion and processing
+
+To ensure consistent, secure, and professional visual documentation, adhere to this automated pipeline:
+
+1. Ingestion:
+   - Ingest raw screenshots from user-specified local paths, test fixtures, or headless browser captures (e.g. Playwright or Puppeteer).
+2. Sanitization:
+   - Scrub sensitive data: API keys, tokens, session IDs, internal IP addresses, and private personal data must never appear in documentation images.
+   - Strip all EXIF metadata (camera, GPS, timestamp tags) from images to ensure privacy.
+3. Dimension and format standards:
+   - Standard format: Web-optimized PNG or modern WebP.
+   - Maximum width: 1920px (preserving native aspect ratio).
+   - Standard naming: Lowercase kebab-case (e.g. `dashboard-overview.png`, `metrics-chart.png`).
+4. Organization:
+   - Place all documentation screenshots in `docs/assets/screenshots/`.
+5. Automated Markdown Integration:
+   - Embed screenshots in `README.md` and feature guides using descriptive relative links and informative alt text:
+     `![Feature Overview](docs/assets/screenshots/feature-overview.png)`
+   - For light and dark theme pairs, use GitHub-supported theme picture blocks:
+     ```html
+     <picture>
+       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/feature-dark.png">
+       <source media="(prefers-color-scheme: light)" srcset="docs/assets/screenshots/feature-light.png">
+       <img alt="Feature Overview" src="docs/assets/screenshots/feature-light.png">
+     </picture>
+     ```
+6. Automation Tooling:
+   - Use `python3 scripts/screenshot-adder.py --source <path> --name <slug> --alt "Description"` to automate ingestion, resizing, metadata stripping, and markdown embedding.
 
 ## 20. DOCUMENTATION WRITING STYLE
 
@@ -865,6 +939,32 @@ When reviewing a repository:
 - Identify security and governance weaknesses.
 - Provide prioritized recommendations.
 - Do not modify files unless requested.
+
+### Mode F: Complete repository revamp (automated overhaul)
+
+When revamping an existing repository that is disorganized, outdated, undocumented, or poorly structured:
+
+1. Phase 1: Comprehensive Codebase and Health Audit:
+   - Deeply inspect all root files, manifests, directories, and git history.
+   - Catalog missing files, dead configs, outdated documentation, and unaddressed security risks.
+2. Phase 2: Non-Destructive Structural Modernization:
+   - Standardize the root directory layout without breaking imports or build pipelines.
+   - Isolate source code, documentation, tests, and configuration cleanly.
+3. Phase 3: Total Technical Documentation Overhaul:
+   - Rewrite README.md completely to reflect the actual running implementation.
+   - Generate Mermaid architecture diagrams, system design specs, and database ER models.
+   - Extract and record significant technical decisions as Architecture Decision Records (ADRs).
+   - Generate repository-specific AGENTS.md instructions.
+   - Scaffold practical GitHub governance (.github/ templates, CODEOWNERS, CI validation).
+4. Phase 4: Automated Bio and GitHub Metadata Synchronization:
+   - Generate an accurate, compelling repository bio (<350 chars), one-liner (<120 chars), and 5 to 10 curated topics.
+   - If GitHub CLI (gh) is available, synchronize remote metadata via `gh repo edit` or `python3 scripts/bio-generator.py --apply`.
+5. Phase 5: Screenshot and Visual Asset Integration:
+   - Ingest or capture relevant UI/terminal screenshots, optimize dimensions, strip metadata, and embed into README.md.
+6. Phase 6: Package Version and Release Alignment:
+   - Align package manifests, generate comprehensive CHANGELOG.md entries, tag git release, and publish GitHub Release.
+7. Phase 7: Verification and Quality Gate:
+   - Execute validation scripts and test suites. Confirm zero broken links, zero em dashes, and complete technical integrity.
 
 ## 24. USER CONTROL AND CHANGE MANAGEMENT
 

@@ -18,9 +18,9 @@ The agent activates RepoCraft and follows its 25 core engineering rules and veri
 
 ---
 
-## The 5 Execution Modes
+## The 6 Execution Modes
 
-RepoCraft operates in five distinct modes depending on your specific goal.
+RepoCraft operates in six distinct modes depending on your specific goal.
 
 ### Mode A: New Repository Creation
 Use this mode when starting a new software project or structuring a codebase for the first time.
@@ -96,6 +96,82 @@ Use this mode to review a repository before making it public or submitting it fo
 **Example Prompts:**
 - "Run a RepoCraft Mode E audit on this repository and tell me what is missing before we make it public on GitHub."
 - "Review our documentation and repository governance for security, attribution, and technical accuracy."
+
+---
+
+### Mode F: Complete Repository Revamp (Automated Overhaul)
+Use this mode when overhauling an existing repository that is disorganized, outdated, poorly documented, or missing essential governance.
+
+**What the agent does:**
+- Runs a 7-phase automated overhaul: audit, structural modernization, technical documentation rewrite, bio/metadata sync, screenshot ingestion, package/release alignment, and verification.
+- Scaffolds missing standard directories (`docs/architecture/`, `docs/assets/screenshots/`, `.github/`).
+- Generates repository-specific `AGENTS.md` and `SECURITY.md` governance specifications.
+- Runs `bio-generator.py` to produce factual bios and curated topics (and applies them via `gh repo edit` if authenticated).
+- Aligns manifests and CHANGELOG.md via `release-updater.py`.
+- Enforces strict zero-error verification via `validate.py`.
+
+**Example Prompts:**
+- "Revamp this entire repository using RepoCraft Mode F: audit the code, scaffold missing directories, rewrite the documentation, update our GitHub bio, and verify all checks pass."
+- "Execute a complete repository overhaul using ./scripts/revamp-repo.sh."
+
+---
+
+## Automated Repository Engineering Utilities
+
+RepoCraft provides standalone automation scripts in `scripts/` to handle common repository engineering tasks:
+
+### 1. Automated Bio and GitHub Metadata Generator (`scripts/bio-generator.py`)
+Inspects project code and manifests, extracting an accurate repository bio (<350 characters), concise one-liner (<120 characters), and 5 to 10 curated topics conforming to GitHub's tag constraints.
+
+```bash
+# Preview generated bio and recommended topics:
+python3 scripts/bio-generator.py
+
+# Output formatted JSON:
+python3 scripts/bio-generator.py --json
+
+# Automatically update GitHub repository settings (requires authenticated gh CLI):
+python3 scripts/bio-generator.py --apply
+```
+
+### 2. Automated Screenshot Ingestion (`scripts/screenshot-adder.py`)
+Ingests application or terminal screenshots, sanitizes filenames to kebab-case, strips EXIF metadata for privacy, scales images to <=1920px width, places them into `docs/assets/screenshots/`, and generates responsive Markdown snippets:
+
+```bash
+# Ingest screenshot and print Markdown snippet:
+python3 scripts/screenshot-adder.py path/to/raw_screenshot.png --caption "Dashboard Analytics"
+
+# Ingest and automatically inject screenshot into README.md:
+python3 scripts/screenshot-adder.py path/to/raw_screenshot.png --caption "Dashboard Analytics" --inject-readme
+```
+
+### 3. Automated Package and Release Updater (`scripts/release-updater.py`)
+Detects package manifests (`package.json`, `pyproject.toml`, `Cargo.toml`, or git tags), analyzes commits since the last release tag, categorizes changes into Conventional Commits (Added, Fixed, Documentation, Changed, Maintenance), updates `CHANGELOG.md`, bumps manifest versions, creates git tags, and publishes GitHub releases:
+
+```bash
+# Preview proposed release notes and version bump:
+python3 scripts/release-updater.py --dry-run
+
+# Bump patch version and update CHANGELOG.md:
+python3 scripts/release-updater.py --bump patch
+
+# Bump minor version and publish to GitHub via gh CLI:
+python3 scripts/release-updater.py --bump minor --publish
+```
+
+### 4. Complete Repository Revamp Orchestrator (`scripts/revamp-repo.sh`)
+Executes the full 7-phase Mode F overhaul on any existing repository:
+
+```bash
+# Dry run audit:
+./scripts/revamp-repo.sh --dry-run
+
+# Full overhaul:
+./scripts/revamp-repo.sh --auto
+
+# Full overhaul with remote GitHub synchronization:
+./scripts/revamp-repo.sh --auto --sync-github
+```
 
 ---
 
